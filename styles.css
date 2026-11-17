@@ -463,6 +463,7 @@ img.card-image {
 
 .card h3 {
   margin: 14px 0 10px;
+  color: var(--ink);
   font-size: 1.18rem;
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -1710,7 +1711,6 @@ body > article h3,
 .section-title,
 .story h2,
 .info-card h3,
-.card h3 a,
 header.site .logo,
 header.site .logo-primary,
 header.site .logo-accent,
