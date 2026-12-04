@@ -3,8 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SmartRideMorocco – Morocco Taxi Fare Calculator &amp; Darija Audio | TravelMoveMorocco</title>
-<meta name="description" content="Estimate Moroccan taxi fares using official tariff guidance, check driver quotes, and listen to 12 Darija phrases with local audio.">
+<title>SmartRide Morocco Taxi Fare Calculator &amp; Darija Phrasebook | TravelMoveMorocco</title>
+<meta name="description" content="Estimate fair petit and grand taxi fares in Morocco, compare driver quotes, and listen to essential Darija taxi phrases.">
+<link rel="canonical" href="https://travelmovemorocco.com/smartride/">
+<meta property="og:title" content="SmartRide Morocco Taxi Fare Calculator &amp; Darija Phrasebook | TravelMoveMorocco">
+<meta property="og:description" content="Estimate fair petit and grand taxi fares in Morocco, compare driver quotes, and listen to essential Darija taxi phrases.">
+<meta property="og:url" content="https://travelmovemorocco.com/smartride/">
+<meta property="og:type" content="website">
 <meta name="theme-color" content="#f8fafc">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23059669'/%3E%3Cpath d='M8 19l2-5.5A2 2 0 0 1 11.9 12h8.2a2 2 0 0 1 1.9 1.5L24 19v4h-2.5v-1.5h-11V23H8v-4z' fill='white'/%3E%3Ccircle cx='11.5' cy='18.5' r='1.3' fill='%23059669'/%3E%3Ccircle cx='20.5' cy='18.5' r='1.3' fill='%23059669'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -85,6 +90,7 @@ a{color:inherit;text-decoration:none}
 .hero h1{font-size:clamp(2.3rem,5vw,3.7rem);line-height:1.08;letter-spacing:-.035em;font-weight:800;margin:20px 0 18px}
 html[lang="ar"] .hero h1{line-height:1.3;letter-spacing:0}
 .hero h1 span{color:var(--emerald);display:block}
+.hero h1 .hero-title-lead{color:inherit;display:inline}
 .hero p.lead{font-size:1.12rem;color:var(--slate);max-width:540px}
 .stats{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 20px;box-shadow:var(--shadow);min-width:130px}
@@ -216,6 +222,7 @@ html[lang="ar"] .fare-box .tag{text-transform:none;letter-spacing:0}
 
 /* Phrasebook */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.speed .tabs{margin:0}
 .tab{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;font-size:.85rem;color:var(--slate);transition:.2s}
 .tab:hover{color:var(--navy);border-color:#cbd5e1}
 .tab[aria-selected="true"]{background:var(--emerald);border-color:var(--emerald);color:#fff;box-shadow:0 6px 14px -4px rgba(5,150,105,.5)}
@@ -333,7 +340,7 @@ html[lang="ar"] .fare-box .tag{text-transform:none;letter-spacing:0}
     <div class="container hero-grid">
       <div>
         <span class="badge"><i></i><span data-i18n="heroBadge">Your smart ride companion in Morocco</span></span>
-        <h1><span style="color:inherit;display:inline" data-i18n="heroTitle1">Ride Morocco smart.</span> <span data-i18n="heroTitle2">Never overpay.</span></h1>
+        <h1><span class="hero-title-lead" data-i18n="heroTitle1">Ride Morocco smart.</span> <span data-i18n="heroTitle2">Never overpay.</span></h1>
         <p class="lead" data-i18n="heroSub">Instant fair-fare estimates, night-rate awareness, scam protection and Darija phrases with audio, all in one place for travelers.</p>
         <div class="stats">
           <div class="stat"><b>6</b><span data-i18n="stat1">major cities</span></div>
@@ -462,7 +469,7 @@ html[lang="ar"] .fare-box .tag{text-transform:none;letter-spacing:0}
         </div>
 
         <div class="speed">
-          <div class="tabs" id="tabs" role="tablist" style="margin:0"></div>
+          <div class="tabs" id="tabs" role="tablist"></div>
           <div class="seg" role="group" aria-label="Speed" id="speed">
             <button type="button" data-speed="normal" aria-pressed="true" data-i18n="spNormal">Normal</button>
             <button type="button" data-speed="slow" aria-pressed="false" data-i18n="spSlow">Slow</button>

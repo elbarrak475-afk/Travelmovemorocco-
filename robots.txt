@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://travelmovemorocco.com/sitemap.xml

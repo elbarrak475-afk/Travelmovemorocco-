@@ -348,10 +348,6 @@ nav a:focus-visible::after {
   box-shadow: 0 10px 26px rgba(184, 62, 21, 0.42);
 }
 
-.btn:active {
-  transform: translateY(0);
-}
-
 .btn:focus-visible,
 a:focus-visible,
 input:focus-visible,
@@ -1115,21 +1111,9 @@ body > article ol {
     font-size: clamp(1.75rem, 7vw, 2.1rem);
   }
 
-  #destinations {
-    padding: 64px 0 76px;
-  }
-
-  #guides {
-    margin-bottom: 28px;
-  }
-
   .grid {
     grid-template-columns: 1fr;
     gap: 20px;
-  }
-
-  .card div.b {
-    padding: 20px 22px 24px;
   }
 
   .ebook {
@@ -1168,19 +1152,11 @@ body > article ol {
     width: 100%;
   }
 
-  body > article {
-    width: min(100% - 32px, 780px);
-    margin: 36px auto 64px;
-  }
-
   .image-placeholder {
     min-height: 200px;
     margin: 20px 0;
   }
 
-  .callout {
-    padding: 20px 22px;
-  }
 }
 
 /* Small Handhelds (Max 380px) */
@@ -1293,12 +1269,9 @@ nav a[aria-current="page"] { color: var(--terracotta); }
 .contact-side .social-share-buttons { justify-content: flex-start; }
 @media (max-width: 960px) {
   .story, .contact-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .values { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
-  .page-hero { padding: 48px 0 40px; }
   .page-hero h1 { font-size: clamp(1.75rem, 7vw, 2rem); }
-  .page-section { padding: 44px 0; }
 }
 
 /* ==========================================================================
@@ -2028,7 +2001,6 @@ button.btn,
 .tip strong { color: #111111; }
 .checklist a, .info-card .checklist a { color: #111111; text-decoration: underline; }
 @media (max-width: 1100px) { .climate-grid, .season-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 960px) { .checklist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 680px) { .climate-grid, .season-grid, .checklist-grid { grid-template-columns: 1fr; } }
 
 /* ==========================================================================
@@ -2413,10 +2385,6 @@ body {
 
 /* --- Responsive polish --- */
 @media (max-width: 680px) {
-  .pros-cons {
-    grid-template-columns: 1fr;
-  }
-
   .review-top {
     gap: 6px;
   }
@@ -2503,6 +2471,24 @@ body > article .featured-image,
   letter-spacing: -0.02em;
   line-height: 1.2;
   margin: 0 0 18px;
+}
+
+.page-cta {
+  text-align: center;
+}
+
+.page-cta-copy {
+  margin: 0 auto 24px;
+}
+
+.page-cta-copy--about {
+  max-width: 560px;
+  color: var(--ink-secondary);
+}
+
+.page-cta-copy--weather {
+  max-width: 580px;
+  color: #222222;
 }
 
 .resource-intro,
@@ -2622,8 +2608,6 @@ body > article .featured-image,
   .page-hero { padding: 48px 0 40px; }
   .page-section { padding: 44px 0; }
 
-  .card div.b { padding: 20px 22px 24px; }
-
   .pros-cons { grid-template-columns: 1fr; }
 
   .author-box {
@@ -2633,8 +2617,6 @@ body > article .featured-image,
     gap: 14px;
     padding: 22px;
   }
-
-  .callout { padding: 20px 22px; }
 
   body > article {
     width: min(100% - 32px, 780px);
@@ -2646,4 +2628,87 @@ body > article .featured-image,
 @media (max-width: 380px) {
   .card div.b { padding: 18px 18px 22px; }
   .info-card { padding: 22px; }
+}
+
+/* Home hero-to-guides transition */
+.trust-strip {
+  position: relative;
+  z-index: 2;
+  margin: -24px auto 0;
+  padding: 18px 24px;
+  background: #FAF8F5;
+  border: 1px solid #EEE7DD;
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(38, 29, 25, 0.1);
+}
+
+.trust-strip-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trust-point {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #332A24;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.trust-icon {
+  flex: 0 0 22px;
+  color: var(--terracotta);
+}
+
+.trust-point-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.trust-point-link:hover {
+  color: var(--terracotta-dark);
+}
+
+#destinations {
+  padding-top: clamp(48px, 5vw, 64px);
+}
+
+#guides {
+  margin-bottom: clamp(28px, 3vw, 36px);
+  color: var(--ink);
+}
+
+@media (max-width: 680px) {
+  .trust-strip {
+    padding: 16px 18px;
+  }
+
+  .trust-strip-list {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .trust-point {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  #destinations {
+    padding: 36px 0 76px;
+  }
+
+  #guides {
+    margin-bottom: 24px;
+  }
 }
