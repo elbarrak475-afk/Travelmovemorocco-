@@ -148,6 +148,9 @@ header.site .wrap {
 }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   flex: 0 0 auto;
   color: var(--ink);
   font-size: 1.25rem;
@@ -155,6 +158,17 @@ header.site .wrap {
   letter-spacing: -0.04em;
   text-decoration: none;
   transition: opacity 0.2s ease;
+}
+
+.brand-logo-icon {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.logo-text {
+  display: inline-flex;
 }
 
 .logo:hover {
