@@ -15,11 +15,26 @@
   // ---------------------------------------------------------------------------
   // Configuration & Data
   // ---------------------------------------------------------------------------
-  // Free e-book lead magnet. Set LEAD_ENDPOINT to your email provider's form/API URL
-  // (Mailchimp, ConvertKit, Formspree...) so addresses are actually collected.
-  const LEAD_ENDPOINT = '';
+  const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+  const WEB3FORMS_ACCESS_KEY = '1fc85af1-ba5b-44b2-84b0-0660a0fb49f6';
   const SITE_BASE = document.currentScript ? new URL('.', document.currentScript.src).href : '';
   const EBOOK_URL = SITE_BASE ? `${SITE_BASE}downloads/morocco-7-day-itinerary.pdf` : '';
+
+  const submitForm = async (payload) => {
+    const response = await fetch(WEB3FORMS_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_ACCESS_KEY,
+        from_name: 'TravelMoveMorocco',
+        ...payload
+      })
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || 'Form submission failed.');
+    }
+  };
 
   const ARTICLES = [
     ['asilah-travel-guide', 'Asilah Travel Guide: Medina, Murals & Atlantic Beaches (2026)', 'Discover Asilah’s whitewashed medina, street art, Atlantic beaches, and riads.', 'Asilah'],
@@ -223,14 +238,11 @@
         button.textContent = 'Sending…';
 
         try {
-          if (LEAD_ENDPOINT) {
-            const res = await fetch(LEAD_ENDPOINT, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ email, source: 'ebook-lead-magnet' })
-            });
-            if (!res.ok) throw new Error('Request failed');
-          }
+          await submitForm({
+            email,
+            source: 'ebook-lead-magnet',
+            subject: 'New E-book Lead'
+          });
 
           form.reset();
           const el = setStatus('✓ Thank you! Your free e-book is on its way to your inbox. ', 'success');
@@ -255,30 +267,48 @@
   // Module 5: Progressive Newsletter Form
   // ---------------------------------------------------------------------------
   const initNewsletterForm = () => {
-    const form = document.querySelector('.newsletter-form');
-    if (!form) return;
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
+    const forms = document.querySelectorAll('.newsletter-form');
+    forms.forEach((form) => {
       const emailInput = form.querySelector('input[type="email"]');
-      if (!emailInput || !emailInput.value.trim()) return;
+      const button = form.querySelector('button[type="submit"]');
+      const originalText = button ? button.textContent : 'Subscribe';
+      let resetTimer;
 
-      const originalBtn = form.querySelector('button[type="submit"]');
-      const originalText = originalBtn ? originalBtn.textContent : 'Subscribe';
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!emailInput || !emailInput.value.trim()) return;
+        clearTimeout(resetTimer);
 
-      if (originalBtn) {
-        originalBtn.textContent = 'Subscribed!';
-        originalBtn.disabled = true;
-      }
-
-      emailInput.value = '';
-
-      setTimeout(() => {
-        if (originalBtn) {
-          originalBtn.textContent = originalText;
-          originalBtn.disabled = false;
+        if (button) {
+          button.disabled = true;
+          button.textContent = 'Subscribing…';
         }
-      }, 3500);
+
+        try {
+          await submitForm({
+            email: emailInput.value.trim(),
+            source: 'newsletter',
+            subject: 'New Newsletter Subscriber'
+          });
+
+          emailInput.value = '';
+          if (button) button.textContent = 'Subscribed!';
+          resetTimer = setTimeout(() => {
+            if (button) {
+              button.textContent = originalText;
+              button.disabled = false;
+            }
+          }, 3500);
+        } catch (err) {
+          if (button) {
+            button.textContent = 'Subscription failed. Please try again.';
+            button.disabled = false;
+            resetTimer = setTimeout(() => {
+              button.textContent = originalText;
+            }, 3500);
+          }
+        }
+      });
     });
   };
 
@@ -286,32 +316,52 @@
   // Module 5b: Contact Form
   // ---------------------------------------------------------------------------
   const initContactForm = () => {
-    const form = document.querySelector('.contact-form');
+    const form = document.querySelector('#contact-form');
     if (!form) return;
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const status = form.querySelector('.form-status');
       const btn = form.querySelector('button[type="submit"]');
       const originalText = btn ? btn.textContent : 'Send message';
 
       if (btn) {
-        btn.textContent = 'Message sent!';
+        btn.textContent = 'Sending…';
         btn.disabled = true;
       }
-      if (status) {
-        status.textContent = '✓ Thank you! We\'ll get back to you within 24 hours.';
-        status.className = 'form-status is-success';
-      }
 
-      form.reset();
+      try {
+        await submitForm({
+          name: form.querySelector('[name="name"]').value.trim(),
+          email: form.querySelector('[name="email"]').value.trim(),
+          message: form.querySelector('[name="message"]').value.trim(),
+          source: 'contact-form',
+          subject: 'New Contact Message'
+        });
 
-      setTimeout(() => {
+        if (btn) btn.textContent = 'Message sent!';
+        if (status) {
+          status.textContent = '✓ Thank you! We\'ll get back to you within 24 hours.';
+          status.className = 'form-status is-success';
+        }
+        form.reset();
+
+        setTimeout(() => {
+          if (btn) {
+            btn.textContent = originalText;
+            btn.disabled = false;
+          }
+        }, 3500);
+      } catch (err) {
+        if (status) {
+          status.textContent = 'Something went wrong. Please try again in a moment.';
+          status.className = 'form-status is-error';
+        }
         if (btn) {
           btn.textContent = originalText;
           btn.disabled = false;
         }
-      }, 3500);
+      }
     });
   };
 
