@@ -16,7 +16,7 @@
   // Configuration & Data
   // ---------------------------------------------------------------------------
   const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
-  const WEB3FORMS_ACCESS_KEY = '1fc85af1-ba5b-44b2-84b0-0660a0fb49f6';
+  const WEB3FORMS_ACCESS_KEY = '213e7b1e-26cd-4ddf-bbfb-f05c1aab27ce';
   const SITE_BASE = document.currentScript ? new URL('.', document.currentScript.src).href : '';
   const EBOOK_URL = SITE_BASE ? `${SITE_BASE}downloads/morocco-7-day-itinerary.pdf` : '';
 
