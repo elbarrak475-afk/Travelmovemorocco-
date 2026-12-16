@@ -18,7 +18,7 @@
   const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
   const WEB3FORMS_ACCESS_KEY = '213e7b1e-26cd-4ddf-bbfb-f05c1aab27ce';
   const SITE_BASE = document.currentScript ? new URL('.', document.currentScript.src).href : '';
-  const EBOOK_URL = SITE_BASE ? `${SITE_BASE}downloads/morocco-7-day-itinerary.pdf` : '';
+  const EBOOK_URL = SITE_BASE ? `${SITE_BASE}downloads/Morocco_Ultimate_Travel_Guide_EN.pdf` : '';
 
   const submitForm = async (payload) => {
     const response = await fetch(WEB3FORMS_ENDPOINT, {
