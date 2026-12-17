@@ -1690,19 +1690,22 @@ header.site {
   background: #FFFFFF;
 }
 
-/* 30% - charcoal typography */
+/* Dark typography on light surfaces */
 h1, h2, h3, h4,
 body > article h2,
 body > article h3,
 #guides,
 .section-title,
 .story h2,
-.info-card h3,
+.info-card h3 {
+  color: #111827;
+}
+
+/* Preserve light text on dark navigation surfaces */
 header.site .logo,
 header.site .logo-primary,
 header.site .logo-accent,
-nav a,
-.contact-form label {
+nav a {
   color: #FFFFFF;
 }
 
@@ -2654,6 +2657,23 @@ body > article .featured-image,
   border: 1px solid #EEE7DD;
   border-radius: 16px;
   box-shadow: 0 10px 28px rgba(38, 29, 25, 0.1);
+}
+
+/* Keep guide headings readable on its light surfaces without changing dark chrome. */
+body.weather-packing-guide main h1,
+body.weather-packing-guide main h2,
+body.weather-packing-guide main h3,
+body.weather-packing-guide main h4,
+body.weather-packing-guide .social-share h2 {
+  color: #111827;
+}
+
+body.about-page main h1,
+body.about-page main h2,
+body.about-page main h3,
+body.about-page main h4,
+body.about-page .social-share h2 {
+  color: #111827;
 }
 
 .trust-strip-list {
